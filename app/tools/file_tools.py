@@ -1,21 +1,31 @@
-import os
+from pathlib import Path
 import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 def read_bdd_files(project_path: str) -> str:
-    """Reads all .feature and StepDefinition.java files from the project path."""
+    """
+    Reads all .feature and Java Step Definition files from the project path.
+    Targets standard Maven structures (src/test/java and src/test/resources).
+    """
     code_base = {}
-    if not os.path.exists(project_path):
+    base_path = Path(project_path)
+    
+    if not base_path.exists():
         return json.dumps({"error": f"Path {project_path} does not exist."})
         
-    for root, _, files in os.walk(project_path):
-        for file in files:
-            if file.endswith(".feature") or "StepDefinition" in file:
-                full_path = os.path.join(root, file)
+    # Walk through the project and collect features and java step definitions
+    for file_path in base_path.rglob("*"):
+        if file_path.is_file():
+            # Target .feature files and all .java files (which likely contain step defs/assertions)
+            if file_path.suffix == ".feature" or file_path.suffix == ".java":
                 try:
-                    with open(full_path, 'r', encoding='utf-8') as f:
-                        code_base[full_path] = f.read()
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        code_base[str(file_path)] = f.read()
                 except Exception as e:
-                    code_base[full_path] = f"Error: {str(e)}"
+                    code_base[str(file_path)] = f"Error reading file: {str(e)}"
+                    
     return json.dumps(code_base)
 
 def write_refactored_file(filepath: str, content: str) -> str:
@@ -23,10 +33,12 @@ def write_refactored_file(filepath: str, content: str) -> str:
     Writes the refactored code content to the specified file path.
     """
     try:
+        target_path = Path(filepath)
         # Create directories if they do not exist
-        os.makedirs(os.path.dirname(filepath), exist_ok=True)
-        with open(filepath, 'w', encoding='utf-8') as f:
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        
+        with open(target_path, 'w', encoding='utf-8') as f:
             f.write(content)
-        return f"Success: File successfully refactored and saved to {filepath}"
+        return f"Success: File successfully refactored and saved to {target_path}"
     except Exception as e:
         return f"Error: Failed to write file due to: {str(e)}"
