@@ -1,7 +1,5 @@
 import subprocess
-from google.adk.tools import tool
 
-@tool
 def verify_maven_compile(project_path: str) -> str:
     """
     Runs 'mvn clean compile' in the target project directory to verify syntax correctness.
