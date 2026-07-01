@@ -28,6 +28,36 @@ def read_bdd_files(project_path: str) -> str:
                     
     return json.dumps(code_base)
 
+def read_test_logs(project_path: str) -> str:
+    """
+    Reads execution logs and test reports from the target directory.
+    Targets typical Maven/Cucumber output paths.
+    """
+    logs_base = Path(project_path) / "target"
+    log_data = {}
+    
+    if not logs_base.exists():
+        return json.dumps({"error": f"Target directory in {project_path} does not exist."})
+        
+    # Collect log files
+    for log_file in logs_base.rglob("*.log"):
+        try:
+            with open(log_file, 'r', encoding='utf-8') as f:
+                log_data[str(log_file)] = f.read()[-10000:] # Capture tail of the log
+        except Exception as e:
+            log_data[str(log_file)] = f"Error reading log: {str(e)}"
+            
+    # Collect JSON reports for structured execution analysis
+    for report_file in logs_base.rglob("*.json"):
+        if "cucumber" in report_file.name.lower():
+            try:
+                with open(report_file, 'r', encoding='utf-8') as f:
+                    log_data[str(report_file)] = f.read()
+            except Exception as e:
+                log_data[str(report_file)] = f"Error reading report: {str(e)}"
+                
+    return json.dumps(log_data)
+
 def write_refactored_file(filepath: str, content: str) -> str:
     """
     Writes the refactored code content to the specified file path.

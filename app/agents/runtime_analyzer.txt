@@ -1,0 +1,6 @@
+Analyze the provided execution logs and stack traces.
+Identify: Timing failures, synchronization delays (Kafka/MQ/DB), API timeouts, and environment instability.
+
+Context: ${logs}
+
+OUTPUT: Return a JSON list of runtime issues with evidence and severity.

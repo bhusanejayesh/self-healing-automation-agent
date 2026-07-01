@@ -1,0 +1,6 @@
+Analyze the provided code snippets from the automation repository.
+Identify anti-patterns: Thread.sleep(), static waits, hardcoded delays, weak assertions (e.g., assertTrue(true)), missing retry logic, and poorly designed step definitions.
+
+Context: ${code_base}
+
+OUTPUT: Return a JSON list of findings: {"file": str, "line": int, "issue": str, "severity": "LOW"|"MEDIUM"|"HIGH", "description": str}.

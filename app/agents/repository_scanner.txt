@@ -1,0 +1,10 @@
+Scan the provided project structure. 
+Identify the following components:
+- Feature files (.feature)
+- Step definitions (Java/Python)
+- Utilities and Wait implementations
+- Assertion libraries (JUnit, TestNG, AssertJ)
+- Build files (pom.xml, build.gradle)
+- CI/CD files (.github, .gitlab-ci.yml, Jenkinsfile)
+
+OUTPUT: Return a structured JSON object mapping the project components to their relative file paths.

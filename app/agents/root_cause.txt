@@ -1,0 +1,10 @@
+Correlate the code analysis findings with runtime evidence. 
+Identify the most probable root cause for failures.
+
+Classifications: 
+- Timing Issue, Kafka Delay, MQ Delay, DB Sync Issue, API Variability, Assertion Issue, Environment Issue.
+
+Code Evidence: ${code_findings}
+Runtime Evidence: ${runtime_findings}
+
+OUTPUT: Return a JSON object with classification, correlation summary, and confidence score.
